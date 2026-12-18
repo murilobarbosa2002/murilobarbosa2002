@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="./assets/banner.svg" width="100%" alt="Murilo Barbosa — Full Stack Software Engineer · Offensive Security"/>
+  <img src="./assets/banner.svg" width="100%" alt="Murilo Barbosa — Tech Lead @ meson.pi · Full Stack Software Engineer · Offensive Security"/>
 </div>
 
 <br/>
 
 <div align="center">
-  <a href="https://www.linkedin.com/in/murilo-barbosa-81a879182/">
+  <a href="https://www.linkedin.com/in/mbarbosa2002/">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
   <a href="mailto:murilo.barbosa2609@gmail.com">
@@ -20,23 +20,53 @@
 
 ## 👨‍💻 About Me
 
-Full stack software engineer from Brazil 🇧🇷, working mostly with **TypeScript, React and Ruby on Rails**.
+**Tech Lead at meson.pi** and full stack software engineer since 2020, based in Brazil 🇧🇷 and working remotely.
 
-I build web applications end to end, and I break them too: my other focus is **offensive security**, attacking web apps the way a real adversary would so the software I ship is harder to exploit.
+My strongest skill is **software architecture**: I build codebases with Clean Architecture, SOLID and design patterns so they stay readable, testable and easy to grow. My other focus is **offensive security**: I pentest web apps and APIs, and I bring that attacker mindset into the code I ship.
 
-- 🔨 **Building:** full stack web apps with clean architecture, tests and secure defaults
-- 🔐 **Breaking:** web application security, OWASP Top 10, Red Team mindset
-- 🌱 **Right now:** building an open source digital-products e-commerce with Inertia Rails
+I don't marry a stack. Every tool has trade-offs, so I pick the one that fits the problem.
+
+---
+
+## ⚡ Impact
+
+- **20+ vulnerabilities** found and fixed in a financial trading platform: XSS, SQL injection, CSRF, broken access control, session/auth flaws, file upload and Livewire-specific issues
+- **Full refactor** of a Laravel app to Clean Architecture, with **60+ reusable components**, technical docs and ADRs
+- **CI quality gates** that block merges and releases on failing tests, with coverage reports and static analysis
+- **Regression tests for every fixed vulnerability** and for critical financial calculations (PHPUnit + Playwright)
+- **React Native apps** shipped to the App Store and Google Play with Expo and EAS Build
+- **Pentests for clients**: scoping → recon → exploitation → report with risk and fix → retest
 
 ---
 
 ## 🔐 Security
 
-| Focus | What it means in practice |
+| Area | Tools |
 | --- | --- |
-| **Web application security** | Testing auth, access control, injection and business-logic flaws against the OWASP Top 10 |
-| **Offensive mindset** | Thinking like an attacker (Red Team) to find what a real adversary would exploit |
-| **Secure by default** | Shipping with 2FA, RBAC, audit logging and static analysis (Brakeman) from day one |
+| **Web & API testing** | Burp Suite · OWASP ZAP · OWASP Top 10 |
+| **Recon & scanning** | Nmap · Nuclei · Nikto · FFUF · Subfinder · OpenVAS · Trivy |
+| **Exploitation & post-exploitation** | Metasploit · Hydra · Hashcat · LinPEAS / WinPEAS |
+| **Environment** | Kali Linux · Parrot OS |
+
+On the defensive side: secure-by-default code, input validation, access control policies and continuous CVE monitoring.
+
+---
+
+## 🏛️ How I Build
+
+- **Architecture:** Clean Architecture · Clean Code · SOLID · ADRs for every architectural decision
+- **Patterns:** Repository · Use Case · Service Layer · DTO · Value Object · Specification · Unit of Work · Strategy · Pipeline · State · Adapter · Policy
+- **Testing:** unit, integration, end-to-end and regression, with PHPUnit · Jest · Vitest · Playwright · Cypress · RSpec · pytest
+- **Process:** Commitizen · structured changelogs · versioned releases · code review
+- **Product:** UX, accessibility (keyboard, contrast, ARIA), responsive layouts and motion
+
+### 🤖 AI-assisted engineering
+
+I treat AI agents as part of the engineering system, not as autocomplete:
+
+- **Context engineering:** `CLAUDE.md` as an index, with conventions loaded on demand
+- **Skills & subagents:** reusable workflows and specialized reviewers with restricted tools
+- **Hooks & quality gates:** deterministic lint and auto-fix on every edit, plus agent review before delivery
 
 ---
 
@@ -58,14 +88,14 @@ Open source, white-label e-commerce template for digital products, built with **
 
 <div align="center">
 
-### Core
+### Languages & Frameworks
 
-<img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,nestjs,rails,ruby&theme=dark&perline=8" alt="TypeScript, JavaScript, React, Next.js, Node.js, NestJS, Ruby on Rails, Ruby"/>
+<img src="https://skillicons.dev/icons?i=ts,js,php,python,ruby,react,nextjs,nodejs,nestjs,laravel,rails&theme=dark" alt="TypeScript, JavaScript, PHP, Python, Ruby, React, Next.js, Node.js, NestJS, Laravel, Ruby on Rails"/>
 
 ### Data & Infrastructure
 
-<img src="https://skillicons.dev/icons?i=postgres,mongodb,redis,prisma,docker,githubactions,vercel,cloudflare&theme=dark&perline=8" alt="PostgreSQL, MongoDB, Redis, Prisma, Docker, GitHub Actions, Vercel, Cloudflare"/>
+<img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,redis,prisma,docker,githubactions,vercel,cloudflare&theme=dark" alt="PostgreSQL, MySQL, MongoDB, Redis, Prisma, Docker, GitHub Actions, Vercel, Cloudflare"/>
 
 </div>
 
-**Also worked with:** React Native · Electron · Tailwind CSS · Vue · Angular · Svelte · Laravel · PHP · Express · Fastify · MySQL · TypeORM · Drizzle · Zod · Jest · Vitest · Playwright
+**Also worked with:** React Native · Expo · Electron · Vue · Angular · Svelte · SolidJS · Livewire · Inertia.js · CodeIgniter · Express · Fastify · GraphQL · Tailwind CSS · Framer Motion · Eloquent · TypeORM · Drizzle · Zod
