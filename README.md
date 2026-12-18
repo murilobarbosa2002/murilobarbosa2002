@@ -68,4 +68,4 @@ Open source, white-label e-commerce template for digital products, built with **
 
 </div>
 
-**Also worked with:** React Native · Tailwind CSS · Vue · Angular · Svelte · Laravel · PHP · Express · Fastify · MySQL · TypeORM · Drizzle · Zod · Jest · Vitest · Playwright
+**Also worked with:** React Native · Electron · Tailwind CSS · Vue · Angular · Svelte · Laravel · PHP · Express · Fastify · MySQL · TypeORM · Drizzle · Zod · Jest · Vitest · Playwright
