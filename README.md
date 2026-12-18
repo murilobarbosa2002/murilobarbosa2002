@@ -1,19 +1,18 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Murilo%20Barbosa&fontSize=52&fontColor=fff&animation=twinkling&fontAlignY=36&desc=Software%20Engineer%20%C2%B7%20Offensive%20Security&descSize=20&descAlignY=56&descAlign=50" width="100%" alt="Murilo Barbosa - Software Engineer · Offensive Security"/>
-</div>
-
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&random=false&width=650&lines=Full+Stack+Software+Engineer;Offensive+Security+%7C+Red+Team;Building+%26+breaking+web+apps" alt="Full Stack Software Engineer · Offensive Security | Red Team · Building & breaking web apps"/>
+  <img src="./assets/banner.svg" width="100%" alt="Murilo Barbosa — Full Stack Software Engineer · Offensive Security"/>
 </div>
 
 <br/>
 
 <div align="center">
   <a href="https://www.linkedin.com/in/murilo-barbosa-81a879182/">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
   <a href="mailto:murilo.barbosa2609@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
+    <img src="https://img.shields.io/badge/murilo.barbosa2609@gmail.com-0F172A?style=for-the-badge&logo=gmail&logoColor=22D3EE" alt="Email: murilo.barbosa2609@gmail.com"/>
+  </a>
+  <a href="https://wa.me/5514998858818">
+    <img src="https://img.shields.io/badge/+55_14_99885--8818-0F172A?style=for-the-badge&logo=whatsapp&logoColor=22D3EE" alt="WhatsApp: +55 14 99885-8818"/>
   </a>
 </div>
 
@@ -28,6 +27,16 @@ I build web applications end to end, and I break them too: my other focus is **o
 - 🔨 **Building:** full stack web apps with clean architecture, tests and secure defaults
 - 🔐 **Breaking:** web application security, OWASP Top 10, Red Team mindset
 - 🌱 **Right now:** building an open source digital-products e-commerce with Inertia Rails
+
+---
+
+## 🔐 Security
+
+| Focus | What it means in practice |
+| --- | --- |
+| **Web application security** | Testing auth, access control, injection and business-logic flaws against the OWASP Top 10 |
+| **Offensive mindset** | Thinking like an attacker (Red Team) to find what a real adversary would exploit |
+| **Secure by default** | Shipping with 2FA, RBAC, audit logging and static analysis (Brakeman) from day one |
 
 ---
 
@@ -60,9 +69,3 @@ Open source, white-label e-commerce template for digital products, built with **
 </div>
 
 **Also worked with:** React Native · Tailwind CSS · Vue · Angular · Svelte · Laravel · PHP · Express · Fastify · MySQL · TypeORM · Drizzle · Zod · Jest · Vitest · Playwright
-
----
-
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=120&section=footer" width="100%" alt=""/>
-</div>
