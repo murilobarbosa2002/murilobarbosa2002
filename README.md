@@ -30,12 +30,12 @@ I don't marry a stack. Every tool has trade-offs, so I pick the one that fits th
 
 ## ⚡ Impact
 
-- **20+ vulnerabilities** found and fixed in a financial trading platform: XSS, SQL injection, CSRF, broken access control, session/auth flaws, file upload and Livewire-specific issues
-- **Full refactor** of a Laravel app to Clean Architecture, with **60+ reusable components**, technical docs and ADRs
-- **CI quality gates** that block merges and releases on failing tests, with coverage reports and static analysis
-- **Regression tests for every fixed vulnerability** and for critical financial calculations (PHPUnit + Playwright)
-- **React Native apps** shipped to the App Store and Google Play with Expo and EAS Build
-- **Pentests for clients**: scoping → recon → exploitation → report with risk and fix → retest
+- **Turned a stalled fintech project around:** led a full audit (security, architecture, UX, performance, tests, deploy) and refactored the platform to Clean Architecture. Delivery went from stuck between stages to a steady pace
+- **Hardened it end to end:** fixed XSS, SQL injection, CSRF, broken access control, session/auth, file upload and Livewire-specific flaws, each one locked in by a regression test
+- **Built the quality system from zero:** CI gates that block merges and releases, coverage, static analysis, Commitizen, changelogs, ADRs and full technical docs
+- **Component libraries & design systems** in React and Livewire, with documented variants and states
+- **Mobile apps shipped** to the App Store and Google Play with React Native, Expo and EAS Build
+- **Offensive security since 2020:** pentests for clients, from scoping and recon to exploitation, risk-ranked reports and retests
 
 ---
 
