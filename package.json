@@ -21,7 +21,7 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "commitizen": "5.0.1",
+    "commitizen": "6.1.0",
     "cz-conventional-changelog": "4.0.0",
     "husky": "9.1.7",
     "markdownlint-cli2": "0.25.0"
