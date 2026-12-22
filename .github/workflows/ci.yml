@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Markdown lint
+        run: npm run lint
+
+      - name: Intervalo de commits
+        id: range
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            from="$PR_BASE"; to="$PR_HEAD"
+          elif git merge-base --is-ancestor "$BEFORE" "$AFTER" 2>/dev/null; then
+            from="$BEFORE"; to="$AFTER"
+          elif git rev-parse --verify --quiet "$AFTER~1" >/dev/null; then
+            # Push forçado: confere só o último commit
+            from="$AFTER~1"; to="$AFTER"
+          else
+            # Commit raiz, sem pai: confere só ele
+            from=""; to="$AFTER"
+          fi
+          echo "from=$from" >> "$GITHUB_OUTPUT"
+          echo "to=$to" >> "$GITHUB_OUTPUT"
+          if [ -n "$from" ]; then echo "range=$from..$to"; else echo "range=$to"; fi >> "$GITHUB_OUTPUT"
+
+      - name: Conventional Commits
+        env:
+          FROM: ${{ steps.range.outputs.from }}
+          TO: ${{ steps.range.outputs.to }}
+        run: |
+          if [ -n "$FROM" ]; then
+            npx commitlint --from "$FROM" --to "$TO" --verbose
+          else
+            npx commitlint --last --verbose
+          fi
+
+      - name: Sem atribuição de IA
+        run: node scripts/check-ai-attribution.mjs --range "${{ steps.range.outputs.range }}"

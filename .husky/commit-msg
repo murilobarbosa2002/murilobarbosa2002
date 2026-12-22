@@ -1,0 +1,2 @@
+node scripts/check-ai-attribution.mjs "$1"
+npx --no -- commitlint --edit "$1"
