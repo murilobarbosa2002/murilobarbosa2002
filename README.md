@@ -90,7 +90,7 @@ Open source, white-label e-commerce template for digital products, built with **
 
 ### Languages & Frameworks
 
-<img src="https://skillicons.dev/icons?i=ts,js,php,python,ruby,react,nextjs,nodejs,nestjs,laravel,rails&theme=dark" alt="TypeScript, JavaScript, PHP, Python, Ruby, React, Next.js, Node.js, NestJS, Laravel, Ruby on Rails"/>
+<img src="https://skillicons.dev/icons?i=ts,js,php,python,ruby,rust,react,nextjs,nodejs,nestjs,laravel,rails&theme=dark" alt="TypeScript, JavaScript, PHP, Python, Ruby, Rust, React, Next.js, Node.js, NestJS, Laravel, Ruby on Rails"/>
 
 ### Data & Infrastructure
 
