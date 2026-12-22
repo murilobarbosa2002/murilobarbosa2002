@@ -1,0 +1,34 @@
+{
+  "name": "murilobarbosa2002",
+  "description": "Perfil do GitHub: README e banner.",
+  "scripts": {
+    "prepare": "husky",
+    "lint": "markdownlint-cli2",
+    "lint:fix": "markdownlint-cli2 --fix",
+    "commit": "cz",
+    "check:attribution": "node scripts/check-ai-attribution.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/murilobarbosa2002/murilobarbosa2002.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/murilobarbosa2002/murilobarbosa2002/issues"
+  },
+  "homepage": "https://github.com/murilobarbosa2002/murilobarbosa2002#readme",
+  "private": true,
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "commitizen": "5.0.1",
+    "cz-conventional-changelog": "4.0.0",
+    "husky": "9.1.7",
+    "markdownlint-cli2": "0.25.0"
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
+  }
+}

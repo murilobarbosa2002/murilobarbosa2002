@@ -1,0 +1,18 @@
+{
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**"],
+  "gitignore": true,
+  "config": {
+    "default": true,
+    // README do perfil usa HTML para centralizar banner e badges
+    "MD033": false,
+    // O README começa com o banner, não com um título H1
+    "MD041": false,
+    // Linhas longas são normais em texto corrido
+    "MD013": false,
+    "MD004": { "style": "dash" },
+    "MD049": { "style": "asterisk" },
+    "MD050": { "style": "asterisk" },
+    "MD060": { "style": "compact" }
+  }
+}
