@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/banner.svg" width="100%" alt="Murilo Barbosa — Tech Lead @ meson.pi · Full Stack Software Engineer · Offensive Security"/>
+  <img src="./assets/banner.svg" width="100%" alt="Murilo Barbosa — Tech Lead @ mesonpi.br &amp; mesonpi.sec · Full Stack Software Engineer · Offensive Security"/>
 </div>
 
 <br/>
@@ -20,7 +20,7 @@
 
 ## 👨‍💻 About Me
 
-**Tech Lead at meson.pi** and full stack software engineer since 2020, based in Brazil 🇧🇷 and working remotely.
+**Tech Lead at mesonpi.br and mesonpi.sec** and full stack software engineer since 2020, based in Brazil 🇧🇷 and working remotely.
 
 My strongest skill is **software architecture**: I build codebases with Clean Architecture, SOLID and design patterns so they stay readable, testable and easy to grow. My other focus is **offensive security**: I pentest web apps and APIs, and I bring that attacker mindset into the code I ship.
 
