@@ -72,15 +72,16 @@ I treat AI agents as part of the engineering system, not as autocomplete:
 
 ## 🚀 Featured Project
 
-### [ecommerce-inertia-ruby](https://github.com/murilobarbosa2002/ecommerce-inertia-ruby)
+### [wordlists-pt-br](https://github.com/murilobarbosa2002/wordlists-pt-br)
 
-Open source, white-label e-commerce template for digital products, built with **Ruby on Rails + Inertia.js + React**.
+Brazilian Portuguese wordlists for web fuzzing, plus **`wlbr`**, a **Rust** CLI that builds a wordlist from the target's own vocabulary. *In development, no release yet.*
 
-- Admin panel with **mandatory 2FA**, configurable **RBAC** and an **audit log**
-- Clean Architecture and SOLID, with decisions documented as ADRs
-- Tested with RSpec, Vitest and Playwright; checked with Brakeman, RuboCop and ESLint
+- Business vocabulary the common lists miss (`cpf`, `boleto`, `pix`, `nfe`), split by sector, plus **250+ per-technology lists**, including Brazilian systems like TOTVS, SEI and PJe
+- Measured on routes from 545 public Brazilian projects held out from term selection: the **first 100 lines cover 37.7%** of routes, against 13.9% for `raft-medium-directories`
+- `wlbr target` turns the URLs collected during a test into a target-specific list, offline, and flags personal data found in them
+- Built from public sources only, with no site scraping; 19 ADRs, 109 Rust tests, CI on Linux and Windows, CodeQL
 
-`Ruby on Rails` `Inertia.js` `React` `TypeScript` `PostgreSQL` `Tailwind CSS`
+`Rust` `ffuf` `feroxbuster` `Burp Suite` `Web Fuzzing` `Offensive Security`
 
 ---
 
