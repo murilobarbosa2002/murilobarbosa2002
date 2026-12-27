@@ -70,7 +70,7 @@ I treat AI agents as part of the engineering system, not as autocomplete:
 
 ---
 
-## 🚀 Featured Project
+## 🚀 Featured Projects
 
 ### [wordlists-pt-br](https://github.com/murilobarbosa2002/wordlists-pt-br)
 
@@ -82,6 +82,16 @@ Brazilian Portuguese wordlists for web fuzzing, plus **`wlbr`**, a **Rust** CLI 
 - Built from public sources only, with no site scraping; 19 ADRs, 109 Rust tests, CI on Linux and Windows, CodeQL
 
 `Rust` `ffuf` `feroxbuster` `Burp Suite` `Web Fuzzing` `Offensive Security`
+
+### [hydraleak](https://github.com/murilobarbosa2002/hydraleak)
+
+A **Rust** CLI to find sensitive data leaked in the **hydration payloads** of server-rendered web apps: password hashes, tokens, CPFs, other users' emails and admin flags that reach the HTML without ever showing on screen. *Early stage: the repository foundation is in place, scanning is not implemented yet.*
+
+- Planned coverage: Inertia, Livewire, Next.js (Pages and App Router), Nuxt, SvelteKit, Angular SSR and SolidStart, with Remix, Astro, Leptos and React on Rails under study
+- Rules on key names and values (bcrypt hashes, JWTs, valid CPFs, emails) in a YAML file you can extend, with text or JSONL output
+- Requests only the URLs it is given: no crawling, no path guessing
+
+`Rust` `Inertia.js` `Livewire` `Next.js` `Nuxt` `SvelteKit` `Angular`
 
 ---
 
