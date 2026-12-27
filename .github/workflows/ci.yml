@@ -26,6 +26,9 @@ jobs:
       - name: Markdown lint
         run: npm run lint
 
+      - name: Testes dos scripts
+        run: npm test
+
       - name: Intervalo de commits
         id: range
         env:

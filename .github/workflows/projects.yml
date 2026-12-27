@@ -1,0 +1,65 @@
+name: Projetos em destaque
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [project-updated]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: projects
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Testes do script
+        run: npm test
+
+      - name: Atualiza os blocos do README
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run update:projects
+
+      - name: Markdown lint
+        run: npm run lint
+
+      # O commit vai pela API, e não por git push, para o GitHub assinar (selo Verified)
+      - name: Commit assinado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Nada mudou nos projetos."
+            exit 0
+          fi
+          jq -n \
+            --arg repo "$GITHUB_REPOSITORY" \
+            --arg branch "$GITHUB_REF_NAME" \
+            --arg head "$(git rev-parse HEAD)" \
+            --arg readme "$(base64 -w0 README.md)" \
+            '{
+              query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { url } } }",
+              variables: { input: {
+                branch: { repositoryNameWithOwner: $repo, branchName: $branch },
+                expectedHeadOid: $head,
+                message: { headline: "docs(destaque): atualiza o progresso dos projetos" },
+                fileChanges: { additions: [ { path: "README.md", contents: $readme } ] }
+              } }
+            }' > "$RUNNER_TEMP/commit.json"
+          gh api graphql --input "$RUNNER_TEMP/commit.json" --jq '.data.createCommitOnBranch.commit.url'

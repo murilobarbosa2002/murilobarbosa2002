@@ -1,10 +1,12 @@
 {
   "name": "murilobarbosa2002",
-  "description": "Perfil do GitHub: README e banner.",
+  "description": "Perfil do GitHub: README, banner e projetos em destaque atualizados sozinhos.",
   "scripts": {
     "prepare": "husky",
     "lint": "markdownlint-cli2",
     "lint:fix": "markdownlint-cli2 --fix",
+    "test": "node --test scripts/*.test.mjs",
+    "update:projects": "node scripts/update-projects.mjs",
     "commit": "cz",
     "check:attribution": "node scripts/check-ai-attribution.mjs"
   },
