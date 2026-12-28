@@ -1,0 +1,3 @@
+lines=$(cat)
+printf '%s\n' "$lines" | node scripts/check-flow.mjs --push
+printf '%s\n' "$lines" | node scripts/block-client-terms.mjs --push "$1"

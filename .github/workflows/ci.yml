@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # O workflow dos projetos em destaque dispara o CI no pull request que ele abre (ADR-0006)
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -29,6 +31,9 @@ jobs:
       - name: Testes dos scripts
         run: npm test
 
+      - name: Escrita
+        run: npm run check:writing
+
       - name: Intervalo de commits
         id: range
         env:
@@ -40,6 +45,8 @@ jobs:
         run: |
           if [ "$EVENT" = "pull_request" ]; then
             from="$PR_BASE"; to="$PR_HEAD"
+          elif [ "$EVENT" = "workflow_dispatch" ]; then
+            from="$(git merge-base origin/main "$AFTER")"; to="$AFTER"
           elif git merge-base --is-ancestor "$BEFORE" "$AFTER" 2>/dev/null; then
             from="$BEFORE"; to="$AFTER"
           elif git rev-parse --verify --quiet "$AFTER~1" >/dev/null; then

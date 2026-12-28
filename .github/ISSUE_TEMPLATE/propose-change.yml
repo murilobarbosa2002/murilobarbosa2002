@@ -1,0 +1,30 @@
+name: Propor uma mudança
+description: Propor uma mudança no README, no banner, nos scripts, nos workflows ou no fluxo
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Não inclua dados pessoais, credenciais, URLs de sistemas reais nem nomes de clientes.
+
+        O título é `tipo(escopo): descrição`, em português, e o escopo é opcional. Troque `feat` se a mudança for de outro tipo: `docs`, `refactor`, `test`, `perf`, `build`, `ci` ou `chore`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: O que falta ou atrapalha hoje, e para quem.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: O que você mudaria. Se pensou em outro caminho, diga por que não o escolheu.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Pronto quando
+      description: Como saber que a mudança está feita.

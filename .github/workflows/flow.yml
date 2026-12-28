@@ -1,0 +1,35 @@
+name: Flow
+
+# "edited" faz o check rodar de novo quando só o título ou o texto do pull request muda.
+# O workflow dos projetos em destaque dispara este check no pull request que ele abre (ADR-0006).
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: flow-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flow:
+    # Editar um pull request já mergeado não roda o check: a issue dele está fechada.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      # O script lê o título e o texto do arquivo do evento: uma variável em "env" sairia no log público.
+      - run: node scripts/check-flow.mjs --pull-request
+        env:
+          GH_TOKEN: ${{ github.token }}

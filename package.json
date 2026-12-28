@@ -1,14 +1,15 @@
 {
   "name": "murilobarbosa2002",
-  "description": "Perfil do GitHub: README, banner e projetos em destaque atualizados sozinhos.",
+  "description": "Perfil do GitHub: README, banner e projetos em destaque.",
   "scripts": {
     "prepare": "husky",
     "lint": "markdownlint-cli2",
     "lint:fix": "markdownlint-cli2 --fix",
     "test": "node --test scripts/*.test.mjs",
     "update:projects": "node scripts/update-projects.mjs",
-    "commit": "cz",
-    "check:attribution": "node scripts/check-ai-attribution.mjs"
+    "check:attribution": "node scripts/check-ai-attribution.mjs",
+    "check:flow": "node scripts/check-flow.mjs",
+    "check:writing": "node scripts/check-writing.mjs"
   },
   "repository": {
     "type": "git",
@@ -23,14 +24,7 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "commitizen": "5.0.1",
-    "cz-conventional-changelog": "4.0.0",
     "husky": "9.1.7",
     "markdownlint-cli2": "0.25.0"
-  },
-  "config": {
-    "commitizen": {
-      "path": "cz-conventional-changelog"
-    }
   }
 }
