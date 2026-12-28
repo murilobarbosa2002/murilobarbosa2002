@@ -11,8 +11,10 @@ a versão, as contagens e os selos de cada um, a partir do .github/profile-card.
 pr_body="O workflow **Projetos em destaque** abriu este pull request sozinho, sem issue, como diz o
 [ADR-0006](../blob/main/docs/adr/0006-the-projects-workflow-proposes-its-change-in-a-pull-request.md).
 
-Confira no README o texto de cada projeto e faça o merge. Se um texto estiver errado, corrija o
-\`.github/profile-card.md\` do projeto numa issue de lá e feche este pull request."
+O GitHub segura o CI e o \`flow\` deste pull request até alguém aprovar as execuções
+([ADR-0008](../blob/main/docs/adr/0008-the-bot-pull-request-checks-run-after-the-owner-approves-them.md)).
+Confira no README o texto de cada projeto, aprove as execuções e, com os checks verdes, faça o merge. Se um texto
+estiver errado, corrija o \`.github/profile-card.md\` do projeto numa issue de lá e feche este pull request."
 
 if git diff --quiet -- README.md; then
   echo "Nada mudou nos projetos."
@@ -56,8 +58,5 @@ jq -n \
   }' > "$RUNNER_TEMP/commit.json"
 gh api graphql --input "$RUNNER_TEMP/commit.json" --jq '.data.createCommitOnBranch.commit.url'
 
+# O GitHub segura os checks deste pull request até o dono aprová-los (ADR-0008).
 gh pr create --repo "$repo" --base main --head "$branch" --title "$title" --body "$pr_body"
-
-# Um pull request aberto com o token do workflow não dispara outros workflows: os checks são disparados à mão.
-gh workflow run ci.yml --repo "$repo" --ref "$branch"
-gh workflow run flow.yml --repo "$repo" --ref "$branch"
