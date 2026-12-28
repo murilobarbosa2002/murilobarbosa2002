@@ -7,7 +7,7 @@ regras está no [ADR-0007](../adr/0007-client-data-never-enters-the-repository.m
 
 - **Dado de cliente ou de um teste:** nome, domínio, IP, rota, achado, captura de tela ou termo que só existe por causa
   de um cliente, nem anonimizado, nem como exemplo. Vale para arquivos, issues, pull requests e mensagens de commit.
-- **Dado pessoal** além do que o dono escolheu mostrar no `README.md`: o telefone e o e-mail de contato.
+- **Dado pessoal** além do que o dono escolheu mostrar no `README.md`: o telefone, o e-mail e o Instagram de contato.
 - **Credencial,** token ou chave, mesmo vencida.
 
 ## A lista local de nomes bloqueados

@@ -7,9 +7,8 @@ Instruções para o Claude Code neste repositório. **Não é documentação par
 
 O repositório do perfil do GitHub de `murilobarbosa2002`: o `README.md` que aparece na página do perfil, o banner em
 `assets/`, os blocos dos projetos em destaque, copiados do `.github/profile-card.md` de cada projeto, e os scripts e
-workflows que conferem tudo. O repositório é
-**público**. O telefone e o e-mail do README estão lá por escolha do dono; nenhum outro dado pessoal entra, e nenhum dado
-de cliente.
+workflows que conferem tudo. O repositório é **público**. O telefone, o e-mail e o Instagram do README estão lá por
+escolha do dono; nenhum outro dado pessoal entra, e nenhum dado de cliente.
 
 ## Regras de comportamento
 
