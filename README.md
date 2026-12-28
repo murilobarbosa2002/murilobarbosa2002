@@ -78,12 +78,12 @@ I treat AI agents as part of the engineering system, not as autocomplete:
 
 [![CI](https://github.com/murilobarbosa2002/wordlists-pt-br/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/murilobarbosa2002/wordlists-pt-br/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/murilobarbosa2002/wordlists-pt-br?include_prereleases&sort=semver)](https://github.com/murilobarbosa2002/wordlists-pt-br/releases) [![Last commit](https://img.shields.io/github/last-commit/murilobarbosa2002/wordlists-pt-br)](https://github.com/murilobarbosa2002/wordlists-pt-br/commits)
 
-Brazilian Portuguese wordlists for web fuzzing, plus **`wlbr`**, a **Rust** CLI that builds a wordlist from the target's own vocabulary. Current version: **v0.1.0-rc.2**, with prebuilt binaries for Windows and Linux.
+Brazilian Portuguese wordlists for web fuzzing, plus **`wlbr`**, a **Rust** CLI that builds a wordlist from the target's own vocabulary. *In development.* Current version: **v0.1.0-rc.2**, with prebuilt binaries for Windows and Linux.
 
 - Business vocabulary the common lists miss (`cpf`, `boleto`, `pix`, `nfe`), split by sector, plus **263 per-technology lists**, including Brazilian systems like TOTVS, SEI and PJe
-- Measured in December 2026 on routes from 545 public Brazilian projects held out from term selection: the **first 100 lines cover 37.7%** of routes, against 13.9% for `raft-medium-directories`
-- `wlbr target` turns a test's recon output (Burp, `gau`, `katana`, logs, whole folders) into a target-specific list, offline and filtered by host, and flags the personal data and credentials it finds
-- Built from public sources only, with no site scraping; 24 ADRs, CI on Linux and Windows, CodeQL and a [documentation site](https://murilobarbosa2002.github.io/wordlists-pt-br/)
+- Measured in December 2026 on routes from 545 public Brazilian projects held out from term selection: on average, the **first 100 lines cover 37.7%** of a project's routes, against 13.9% for `raft-medium-directories`
+- `wlbr target` turns a test's recon output (Burp, `gau`, `katana`, logs, whole folders) into a target-specific list, offline and optionally limited to the target's host, and points out the lines with documents, e-mails, passwords or long tokens
+- Built from public sources only, with no site scraping; 25 ADRs, CI on Linux and Windows, CodeQL and a [documentation site](https://murilobarbosa2002.github.io/wordlists-pt-br/)
 
 `Rust` `ffuf` `feroxbuster` `Burp Suite` `Web Fuzzing` `Offensive Security`
 
@@ -97,11 +97,11 @@ Brazilian Portuguese wordlists for web fuzzing, plus **`wlbr`**, a **Rust** CLI 
 
 A **Rust** CLI to find sensitive data leaked in the **hydration payloads** of server-rendered web apps: password hashes, tokens, CPFs, other users' emails and admin flags that reach the HTML without ever showing on screen. *In development, no release yet.*
 
-- **Works today:** reads saved **Inertia** pages (`--html`), walks every nested key and flags sensitive data by key name, showing the severity and the key path (`props.user.password`), never the value
-- **Next:** Livewire, Next.js (Pages Router) and Nuxt for v0.1, then SvelteKit, Angular SSR, SolidStart and more; rules on values (bcrypt hashes, JWTs, valid CPFs, emails); JSONL output and a `wlbr` format that feeds routes and field names, never values, into [wordlists-pt-br](https://github.com/murilobarbosa2002/wordlists-pt-br)
+- **Works today:** reads saved **Inertia** pages (`--html`), walks every nested key and flags sensitive data by key name and by the shape of the value (bcrypt and argon2 hashes, JWTs, valid CPFs, emails), showing the severity and the key path (`props.user.password`), never the value
+- **Next:** Livewire, Next.js (Pages Router) and Nuxt for v0.1, then SvelteKit, Angular SSR, SolidStart and more; more rules (CPFs without punctuation, Django hashes, Stripe and GitHub keys, `is_admin`) and your own rules in YAML; JSONL output and a `wlbr` format with routes and field names, never values, for `wlbr target` from [wordlists-pt-br](https://github.com/murilobarbosa2002/wordlists-pt-br)
 - Offline today; the planned URL mode requests only the URLs it is given: no crawling, no path guessing
 
-`Rust` `Inertia.js` `Livewire` `Next.js` `Nuxt` `SvelteKit` `Angular`
+`Rust` `Inertia.js` `Laravel` `SSR Hydration` `Sensitive Data Exposure` `AppSec` `Offensive Security`
 
 <!-- /project -->
 
