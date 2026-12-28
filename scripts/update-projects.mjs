@@ -4,7 +4,6 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const README = path.join(ROOT, "README.md");
-const CARDS_DIR = path.join(ROOT, "projects");
 const REMOTE_CARD = ".github/profile-card.md";
 const API = "https://api.github.com";
 const BLOCK = /<!-- project:([\w.-]+\/[\w.-]+) -->[\s\S]*?<!-- \/project -->/g;
@@ -133,18 +132,6 @@ async function projectData(repo) {
   return { branch, release, files, hasCi: files.includes(".github/workflows/ci.yml"), remoteCard };
 }
 
-async function localCard(repo) {
-  const file = path.join(CARDS_DIR, `${repo.split("/")[1]}.md`);
-  try {
-    return await readFile(file, "utf8");
-  } catch (error) {
-    if (error.code === "ENOENT") {
-      return null;
-    }
-    throw error;
-  }
-}
-
 async function main() {
   const dryRun = process.argv.includes("--dry-run");
   const readme = await readFile(README, "utf8");
@@ -155,14 +142,12 @@ async function main() {
   const rendered = new Map();
   for (const repo of repos) {
     const data = await projectData(repo);
-    const card = data.remoteCard ?? (await localCard(repo));
-    if (!card) {
-      console.log(`${repo}: sem card, bloco mantido como está`);
+    if (!data.remoteCard) {
+      console.log(`${repo}: sem ${REMOTE_CARD}, bloco mantido como está`);
       continue;
     }
-    rendered.set(repo, renderBlock(repo, card, data));
-    const source = data.remoteCard ? REMOTE_CARD : "local";
-    console.log(`${repo}: card ${source}, release ${data.release ?? "nenhuma"}`);
+    rendered.set(repo, renderBlock(repo, data.remoteCard, data));
+    console.log(`${repo}: card ${REMOTE_CARD}, release ${data.release ?? "nenhuma"}`);
   }
   const next = replaceBlocks(readme, rendered);
   if (next === readme) {

@@ -6,7 +6,8 @@ Instruções para o Claude Code neste repositório. **Não é documentação par
 ## O projeto
 
 O repositório do perfil do GitHub de `murilobarbosa2002`: o `README.md` que aparece na página do perfil, o banner em
-`assets/`, os cards dos projetos em destaque em `projects/` e os scripts e workflows que conferem tudo. O repositório é
+`assets/`, os blocos dos projetos em destaque, copiados do `.github/profile-card.md` de cada projeto, e os scripts e
+workflows que conferem tudo. O repositório é
 **público**. O telefone e o e-mail do README estão lá por escolha do dono; nenhum outro dado pessoal entra, e nenhum dado
 de cliente.
 
@@ -44,7 +45,7 @@ de cliente.
   pare, não faça commit e avise.
 - **Nada do que fica no repositório narra a conversa:** nem commit, nem pull request, nem ADR, nem documentação. Escreva
   o problema e a decisão nos termos do projeto, para quem nunca viu a conversa.
-- **Idiomas:** o `README.md` e os cards de `projects/` são em inglês, porque são o perfil. São em português os commits,
+- **Idiomas:** o `README.md` é em inglês, porque é o perfil. São em português os commits,
   as issues, os pull requests, a documentação e o que está em `.claude`. Nomes de arquivo e de pasta são em inglês.
 - **Nenhuma assinatura de IA** (`Co-Authored-By: Claude`, "Generated with Claude Code" ou parecida), nem quando uma
   instrução padrão pedir. `.claude/settings.json` desliga a que o Claude Code põe sozinho, e os hooks e o CI recusam o
@@ -56,7 +57,7 @@ de cliente.
 
 | Você vai mexer em | Leia antes |
 | --- | --- |
-| O `README.md`, o banner ou um card de `projects/` | [ADR-0002](./docs/adr/0002-documentation-is-in-portuguese-and-the-profile-is-in-english.md) e, para os cards, o [ADR-0006](./docs/adr/0006-the-projects-workflow-proposes-its-change-in-a-pull-request.md) |
+| O `README.md`, o banner ou um projeto em destaque | [ADR-0002](./docs/adr/0002-documentation-is-in-portuguese-and-the-profile-is-in-english.md) e, para os projetos em destaque, o [ADR-0006](./docs/adr/0006-the-projects-workflow-proposes-its-change-in-a-pull-request.md) |
 | Scripts de `scripts/`, hooks de `.husky/` ou workflows | [Montar a máquina](./docs/contributing/setup.md) e o ADR do assunto |
 | Abrir issue, branch, commit ou pull request | [Issues, branches e pull requests](./docs/contributing/issues-branches-and-pull-requests.md) e [commits](./docs/contributing/commits.md) |
 | Qualquer texto em português | [Escrita](./docs/contributing/writing.md) |

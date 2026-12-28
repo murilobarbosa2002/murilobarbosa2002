@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Recusa frase de estoque, emoji, seta, aspas curvas e travessão nos textos em português do repositório.
-// O README.md e os cards de projects/ são em inglês (ADR-0002) e ficam de fora.
+// O README.md é em inglês (ADR-0002) e fica de fora.
 // Uso:
 //   node scripts/check-writing.mjs              (todos os textos versionados)
 //   node scripts/check-writing.mjs <arquivo>... (só esses)
@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const GUIDE = "docs/contributing/writing.md";
-const ENGLISH = /^(README\.md|projects\/)/;
+const ENGLISH = /^README\.md$/;
 
 const PATTERNS = [
   [String.raw`é importante (?:notar|destacar|ressaltar|lembrar|observar|mencionar|salientar)`, "corte a abertura e diga o fato"],

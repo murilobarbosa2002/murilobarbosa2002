@@ -2,13 +2,14 @@
 
 ## Status
 
-Aceito (2026-12-28)
+Aceito (2026-12-28). Emendado (2026-12-28): o texto de cada projeto passou a vir só do
+`.github/profile-card.md` dele, e os cards guardados neste repositório saíram. A decisão é a mesma.
 
 ## Contexto
 
 O README mostra os projetos em destaque (`wordlists-pt-br` e `hydraleak`) entre marcadores
 `<!-- project:dono/repositorio -->`. O workflow `.github/workflows/projects.yml` roda todo dia, lê cada projeto e
-reescreve o bloco dele com o card de `projects/`, a versão publicada, as contagens de arquivos e os selos. Até aqui ele
+reescreve o bloco dele com o card do projeto, a versão publicada, as contagens de arquivos e os selos. Até aqui ele
 fazia o commit direto na `main`, o que a `main` protegida do
 [ADR-0003](0003-every-change-starts-as-an-issue-and-reaches-main-through-a-pull-request.md) não aceita.
 
@@ -26,8 +27,9 @@ sozinhos nele.
   `bot/projetos` e deste repositório, e confere o título e a assinatura de IA.
 - **Um pull request por vez.** Se já há um aberto com o mesmo texto, o workflow não faz nada; se o texto mudou, ele fecha
   o antigo e abre outro.
-- **O texto de cada projeto** fica em `projects/<nome>.md`, em inglês ([ADR-0002](0002-documentation-is-in-portuguese-and-the-profile-is-in-english.md)).
-  Se o projeto tiver `.github/profile-card.md`, o workflow usa esse no lugar do daqui.
+- **O texto de cada projeto** vem do `.github/profile-card.md` do próprio projeto, em inglês
+  ([ADR-0002](0002-documentation-is-in-portuguese-and-the-profile-is-in-english.md)), e muda no pull request de lá. Um
+  projeto sem esse arquivo fica com o bloco do README como está, e o workflow diz isso no log.
 - O repositório permite que o GitHub Actions abra pull requests (Settings, Actions, "Allow GitHub Actions to create and
   approve pull requests").
 
