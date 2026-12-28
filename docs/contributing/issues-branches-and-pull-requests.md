@@ -68,7 +68,9 @@ de novo.
   não pelo nome da branch, que qualquer um pode escolher.
 - **O pull request do workflow dos projetos em destaque** não tem issue. O `flow` só o aceita do autor
   `github-actions[bot]`, na branch `bot/projetos` e deste repositório, e confere o título e a assinatura de IA
-  ([ADR-0006](../adr/0006-the-projects-workflow-proposes-its-change-in-a-pull-request.md)).
+  ([ADR-0006](../adr/0006-the-projects-workflow-proposes-its-change-in-a-pull-request.md)). O GitHub segura o CI e o
+  `flow` desse pull request até o dono aprovar as execuções nele
+  ([ADR-0008](../adr/0008-the-bot-pull-request-checks-run-after-the-owner-approves-them.md)).
 - **Num pull request vindo de um fork,** o nome da branch errado é só um aviso, porque trocá-lo fecharia o pull request.
 - **O botão "Revert" do GitHub** cria uma branch fora do padrão, e o `flow` a recusa. Para desfazer algo, abra uma issue
   e use `git revert` na branch dela.

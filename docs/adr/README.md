@@ -20,3 +20,4 @@ assunto antes de propor uma mudança que vá contra ele.
 | [0005](0005-every-fixed-bug-is-recorded-with-its-root-cause.md) | Todo bug corrigido é registrado com a causa raiz | Aceito | 2026-12-28 |
 | [0006](0006-the-projects-workflow-proposes-its-change-in-a-pull-request.md) | O workflow dos projetos em destaque propõe a mudança num pull request | Emendado (2026-12-28) | 2026-12-28 |
 | [0007](0007-client-data-never-enters-the-repository.md) | Dados de clientes nunca entram no repositório | Aceito | 2026-12-28 |
+| [0008](0008-the-bot-pull-request-checks-run-after-the-owner-approves-them.md) | Os checks do pull request do bot rodam depois que o dono os aprova | Aceito | 2026-12-28 |

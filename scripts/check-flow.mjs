@@ -115,13 +115,6 @@ function fromPayload(pullRequest, repository) {
 
 async function readPullRequest() {
   const repository = process.env.GITHUB_REPOSITORY;
-  if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") {
-    const branch = process.env.GITHUB_REF_NAME;
-    const owner = repository.split("/")[0];
-    const open = await github(`/repos/${repository}/pulls?state=open&head=${owner}:${encodeURIComponent(branch)}`);
-    if (!open?.length) throw new Error(`nenhum pull request aberto da branch ${branch}`);
-    return fromPayload(open[0], repository);
-  }
   const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
   return fromPayload(event.pull_request, repository);
 }

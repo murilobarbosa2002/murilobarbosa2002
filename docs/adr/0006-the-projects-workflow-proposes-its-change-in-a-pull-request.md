@@ -3,7 +3,10 @@
 ## Status
 
 Aceito (2026-12-28). Emendado (2026-12-28): o texto de cada projeto passou a vir só do
-`.github/profile-card.md` dele, e os cards guardados neste repositório saíram. A decisão é a mesma.
+`.github/profile-card.md` dele, e os cards guardados neste repositório saíram. Emendado de novo (2026-12-28): o
+disparo dos checks pelo workflow foi substituído pelo
+[ADR-0008](0008-the-bot-pull-request-checks-run-after-the-owner-approves-them.md). O resto da
+decisão é o mesmo.
 
 ## Contexto
 
@@ -14,15 +17,17 @@ fazia o commit direto na `main`, o que a `main` protegida do
 [ADR-0003](0003-every-change-starts-as-an-issue-and-reaches-main-through-a-pull-request.md) não aceita.
 
 Um pull request aberto com o token do workflow não dispara outros workflows, então os checks obrigatórios não rodariam
-sozinhos nele.
+sozinhos nele. O GitHub mudou essa regra em 2026
+([ADR-0008](0008-the-bot-pull-request-checks-run-after-the-owner-approves-them.md)).
 
 ## Decisão
 
 - **O workflow não escreve na `main`.** Quando o README muda, `scripts/open-projects-pr.sh` põe a mudança na branch
   `bot/projetos`, num commit feito pela API do GitHub, que o assina, e abre um pull request com o título
   `docs(destaque): atualiza o progresso dos projetos`. O dono confere e faz o merge.
-- **Os checks são disparados pelo próprio workflow,** com `gh workflow run` para o `ci.yml` e o `flow.yml` na branch
-  `bot/projetos`. Por isso os dois aceitam `workflow_dispatch`.
+- **Os checks rodam depois que o dono aprova as execuções** no pull request
+  ([ADR-0008](0008-the-bot-pull-request-checks-run-after-the-owner-approves-them.md)). O workflow
+  os disparava com `gh workflow run`, e o GitHub não os ligava ao pull request.
 - **Esse pull request não tem issue.** O check `flow` só o aceita do autor `github-actions[bot]`, na branch
   `bot/projetos` e deste repositório, e confere o título e a assinatura de IA.
 - **Um pull request por vez.** Se já há um aberto com o mesmo texto, o workflow não faz nada; se o texto mudou, ele fecha

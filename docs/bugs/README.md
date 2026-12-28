@@ -22,7 +22,27 @@ Uma seção por bug, a mais nova primeiro, com estes campos:
 
 | Bug | Área | Quando |
 | --- | --- | --- |
+| [O pull request do bot ficou sem os checks obrigatórios](#o-pull-request-do-bot-ficou-sem-os-checks-obrigatórios) | Destaque | 2026-12-28 |
 | [O envio forçado da `main` fechou os pull requests do Dependabot](#o-envio-forçado-da-main-fechou-os-pull-requests-do-dependabot) | Fluxo | 2026-12-22 |
+
+## O pull request do bot ficou sem os checks obrigatórios
+
+- **Quando:** 2026-12-28
+- **Como foi achado:** o workflow Projetos em destaque abriu o pull request #7, o primeiro dele com a `main` protegida.
+  As execuções do CI e do `flow` que ele disparou passaram, mas `gh pr checks 7` não mostrou nenhum check, e o pull
+  request ficou bloqueado (issue #8).
+- **Causa raiz:** o [ADR-0006](../adr/0006-the-projects-workflow-proposes-its-change-in-a-pull-request.md) partia de que
+  um pull request aberto com o token do workflow não cria nenhuma execução, e o workflow disparava os checks com
+  `gh workflow run`. Em 2026, o GitHub passou a criar as execuções `pull_request` desse pull request e a segurá-las em
+  `action_required` até alguém aprovar. O pull request não mostrou nem contou para a proteção da `main` as execuções
+  disparadas à mão.
+- **Conserto:** o workflow deixou de disparar os checks, e o dono aprova as execuções no pull request do bot
+  ([ADR-0008](../adr/0008-the-bot-pull-request-checks-run-after-the-owner-approves-them.md), issue #8).
+- **Como saber que não voltou:** depois de aprovar as execuções de um pull request do bot,
+  `gh pr checks N --repo murilobarbosa2002/murilobarbosa2002` mostra `checks` e `flow`. Nenhum teste automático cobre
+  isso, porque a regra é do GitHub.
+- **O que não se sabe:** por que o GitHub não ligou ao pull request as execuções `workflow_dispatch`, que a API dava
+  como dele (`pull_requests: [7]`).
 
 ## O envio forçado da main fechou os pull requests do Dependabot
 
