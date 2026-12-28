@@ -8,6 +8,9 @@
   <a href="https://www.linkedin.com/in/mbarbosa2002/">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
+  <a href="https://www.instagram.com/mul1ttle/">
+    <img src="https://img.shields.io/badge/@mul1ttle-0F172A?style=for-the-badge&logo=instagram&logoColor=22D3EE" alt="Instagram: @mul1ttle"/>
+  </a>
   <a href="mailto:murilo.barbosa2609@gmail.com">
     <img src="https://img.shields.io/badge/murilo.barbosa2609@gmail.com-0F172A?style=for-the-badge&logo=gmail&logoColor=22D3EE" alt="Email: murilo.barbosa2609@gmail.com"/>
   </a>
