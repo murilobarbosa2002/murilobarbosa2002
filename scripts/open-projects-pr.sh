@@ -7,12 +7,12 @@ branch="bot/projetos"
 repo="$GITHUB_REPOSITORY"
 title="docs(destaque): atualiza o progresso dos projetos"
 body="O workflow Projetos em destaque leu os repositórios dos projetos e atualizou no README
-a versão, as contagens e os selos de cada um, a partir dos cards de projects/."
+a versão, as contagens e os selos de cada um, a partir do .github/profile-card.md de cada projeto."
 pr_body="O workflow **Projetos em destaque** abriu este pull request sozinho, sem issue, como diz o
 [ADR-0006](../blob/main/docs/adr/0006-the-projects-workflow-proposes-its-change-in-a-pull-request.md).
 
-Confira no README o texto de cada projeto e faça o merge. Se um texto estiver errado, corrija o card em
-\`projects/\` numa issue própria e feche este pull request."
+Confira no README o texto de cada projeto e faça o merge. Se um texto estiver errado, corrija o
+\`.github/profile-card.md\` do projeto numa issue de lá e feche este pull request."
 
 if git diff --quiet -- README.md; then
   echo "Nada mudou nos projetos."

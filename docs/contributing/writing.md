@@ -1,7 +1,7 @@
 # Escrita
 
 Vale para os textos em português: a documentação, os ADRs, o `CLAUDE.md`, o `CONTRIBUTING.md`, as issues, os pull
-requests e os commits. O `README.md` e os cards de `projects/` são em inglês e seguem o
+requests e os commits. O `README.md`, com o texto dos projetos em destaque, é em inglês e segue o
 [ADR-0002](../adr/0002-documentation-is-in-portuguese-and-the-profile-is-in-english.md).
 
 ## Como escrever
@@ -14,7 +14,7 @@ requests e os commits. O `README.md` e os cards de `projects/` são em inglês e
 
 ## O que o `check:writing` recusa
 
-`npm run check:writing` roda em todo `.md` versionado, menos o `README.md` e `projects/`. O hook `pre-commit` e o CI
+`npm run check:writing` roda em todo `.md` versionado, menos o `README.md`. O hook `pre-commit` e o CI
 rodam o mesmo. As regras estão em `scripts/check-writing.mjs`:
 
 - frases de estoque, como "é importante notar", "em suma" e "desempenha um papel fundamental";
