@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git stash *)",
+      "Bash(git gc *)",
+      "Bash(git worktree prune *)",
+      "Bash(*--no-verify*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f *)",
+      "Bash(git push *--force*)",
+      "Bash(git push *--mirror*)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(git push * +*)",
+      "PowerShell(git stash *)",
+      "PowerShell(git gc *)",
+      "PowerShell(git worktree prune *)",
+      "PowerShell(*--no-verify*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f *)",
+      "PowerShell(git push *--force*)",
+      "PowerShell(git push *--mirror*)",
+      "PowerShell(git push * -f)",
+      "PowerShell(git push * -f *)",
+      "PowerShell(git push * +*)",
+      "Bash(*HUSKY=0*)",
+      "PowerShell(*HUSKY=0*)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh issue create *)",
+      "Bash(gh issue new *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr new *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *DELETE*)",
+      "Bash(gh api *delete*)",
+      "PowerShell(git push *)",
+      "PowerShell(gh issue create *)",
+      "PowerShell(gh issue new *)",
+      "PowerShell(gh pr create *)",
+      "PowerShell(gh pr new *)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(gh api *DELETE*)",
+      "Bash(gh repo edit *)",
+      "PowerShell(gh repo edit *)",
+      "PowerShell(gh api *delete*)"
+    ]
+  }
+}

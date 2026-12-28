@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const README = path.join(ROOT, "README.md");
 const CARDS_DIR = path.join(ROOT, "projects");
-const REMOTE_CARD = "docs/profile-card.md";
+const REMOTE_CARD = ".github/profile-card.md";
 const API = "https://api.github.com";
 const BLOCK = /<!-- project:([\w.-]+\/[\w.-]+) -->[\s\S]*?<!-- \/project -->/g;
 

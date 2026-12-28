@@ -1,1 +1,5 @@
+node scripts/check-flow.mjs --not-on-main
+node scripts/block-client-terms.mjs --staged
 npm run lint
+npm run check:writing
+npm test

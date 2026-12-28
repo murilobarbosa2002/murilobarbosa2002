@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Bloqueia atribuição de IA em mensagens de commit (coautoria, "Generated with ...").
+// Bloqueia atribuição de IA em mensagens de commit e no texto de pull requests (coautoria, "Generated with ...").
 // Uso:
 //   node scripts/check-ai-attribution.mjs <arquivo-da-mensagem>   (hook commit-msg)
 //   node scripts/check-ai-attribution.mjs --range <de>..<até>      (CI)
-import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const AI = "claude|anthropic|openai|chatgpt|gpt-\\d|copilot|codex|gemini|cursor|devin|windsurf|codeium|tabnine|aider";
 
@@ -17,8 +18,8 @@ const RULES = [
   /noreply@anthropic\.com|noreply@openai\.com|copilot@github\.com/i,
 ];
 
-function findIssues(message) {
-  return RULES.map((rule) => message.match(rule)?.[0]?.trim()).filter(Boolean);
+export function findAttribution(text) {
+  return RULES.map((rule) => text.match(rule)?.[0]?.trim()).filter(Boolean);
 }
 
 function report(label, issues) {
@@ -27,30 +28,31 @@ function report(label, issues) {
   console.error("  Remova a linha da mensagem e faça o commit de novo.\n");
 }
 
-const args = process.argv.slice(2);
-let failed = false;
-
-if (args[0] === "--range") {
-  const range = args[1];
-  const shas = execFileSync("git", ["rev-list", range], { encoding: "utf8" }).split("\n").filter(Boolean);
-  for (const sha of shas) {
-    const message = execFileSync("git", ["log", "-1", "--format=%B", sha], { encoding: "utf8" });
-    const issues = findIssues(message);
+function main(args) {
+  let failed = false;
+  if (args[0] === "--range") {
+    const shas = execFileSync("git", ["rev-list", args[1]], { encoding: "utf8" }).split("\n").filter(Boolean);
+    for (const sha of shas) {
+      const issues = findAttribution(execFileSync("git", ["log", "-1", "--format=%B", sha], { encoding: "utf8" }));
+      if (issues.length) {
+        report(`commit ${sha.slice(0, 7)}`, issues);
+        failed = true;
+      }
+    }
+    if (!failed) console.log(`✔ ${shas.length} commit(s) sem atribuição de IA.`);
+  } else if (args[0]) {
+    const issues = findAttribution(readFileSync(args[0], "utf8"));
     if (issues.length) {
-      report(`commit ${sha.slice(0, 7)}`, issues);
+      report("mensagem de commit", issues);
       failed = true;
     }
+  } else {
+    console.error("Uso: check-ai-attribution.mjs <arquivo> | --range <de>..<até>");
+    return 2;
   }
-  if (!failed) console.log(`✔ ${shas.length} commit(s) sem atribuição de IA.`);
-} else if (args[0]) {
-  const issues = findIssues(readFileSync(args[0], "utf8"));
-  if (issues.length) {
-    report("mensagem de commit", issues);
-    failed = true;
-  }
-} else {
-  console.error("Uso: check-ai-attribution.mjs <arquivo> | --range <de>..<até>");
-  process.exit(2);
+  return failed ? 1 : 0;
 }
 
-process.exit(failed ? 1 : 0);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.exit(main(process.argv.slice(2)));
+}

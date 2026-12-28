@@ -1,0 +1,26 @@
+name: Reportar problema
+description: Algo errado no README, no banner, num script, num workflow ou na documentação
+title: "fix: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Não inclua dados pessoais, credenciais, URLs de sistemas reais nem nomes de clientes, nem nos comandos que você colar.
+
+        O título é `fix(escopo): o que está errado`, em português. O escopo é opcional: `fix(banner): o texto sai cortado no celular`.
+  - type: textarea
+    id: description
+    attributes:
+      label: O que aconteceu
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Como reproduzir
+      description: Onde você viu (navegador, tema claro ou escuro, celular), o comando que rodou ou o link do workflow.
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que era esperado
